@@ -21,8 +21,8 @@ public class Client {
         sensorTemperatura.attach(alarme01);
         sensorFumaca.attach(sprinkle01);
 
-        sensorTemperatura.setTemperatura(55.0);
-        sensorFumaca.detectouFumaca();
+        this.cascataEventos(sensorTemperatura, sensorFumaca);
+        
 	}
 	
 	public void run2() {
@@ -38,8 +38,8 @@ public class Client {
 		ChangeManager.instance().register(sensorTemperatura, alarme01);
 		ChangeManager.instance().register(sensorFumaca, sprinkle01);
 
-        sensorTemperatura.setTemperatura(55.0);
-        sensorFumaca.detectouFumaca();
+		this.cascataEventos(sensorTemperatura, sensorFumaca);
+
 	}
 		
 
@@ -58,8 +58,8 @@ public class Client {
         sensorTemperatura.attach(alarme01);
         sensorFumaca.attach(sprinkle01);
 
-        sensorTemperatura.setTemperatura(55.0);
-        sensorFumaca.detectouFumaca();
+        this.cascataEventos(sensorTemperatura, sensorFumaca);
+        
 	}
 	
 	public void run4() {
@@ -76,12 +76,10 @@ public class Client {
 		ChangeManager.instance().register(sensorTemperatura, alarme01);
 		ChangeManager.instance().register(sensorFumaca, sprinkle01);
 
-        sensorTemperatura.setTemperatura(55.0);
-        sensorFumaca.detectouFumaca();
-	}	
+		this.cascataEventos(sensorTemperatura, sensorFumaca);	}	
 	
 	public void run5() {
-		System.out.println("=== CENÁRIO 4: ORQUESTRAÇÃO COM DAG CHANGEMANAGER EXPLICITO ===");
+		System.out.println("=== CENÁRIO 4: ORQUESTRAÇÃO COM DAG CHANGEMANAGER LOTE EXPLICITO ===");
 		        
 		SensorTemperatura sensorTemperatura = new SensorTemperatura("Sensor de Temperatura", 25.0);
 		SensorFumaca sensorFumaca = new SensorFumaca("Sensor de Fumaça");
@@ -97,14 +95,20 @@ public class Client {
 		ChangeManager.instance().register(sensorFumaca, sprinkle01);
 
 		changeManager.beginBatch();
+		this.cascataEventos(sensorTemperatura, sensorFumaca);
+        changeManager.endBatch();
+	}	
+	
+	private void cascataEventos(SensorTemperatura sensorTemperatura, SensorFumaca sensorFumaca) {
         sensorTemperatura.setTemperatura(55.0);
         sensorFumaca.detectouFumaca();
-        changeManager.endBatch();
-	}		
+        sensorTemperatura.setTemperatura(40.0);
+        sensorFumaca.detectouFumaca();
+	}
 	
 	
 	public static void main(String[] args) {
-		new Client().run5();
+		new Client().run();
 	}
 
 }
