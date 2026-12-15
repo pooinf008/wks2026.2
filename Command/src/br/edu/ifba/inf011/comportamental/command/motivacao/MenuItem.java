@@ -1,31 +1,22 @@
 package br.edu.ifba.inf011.comportamental.command.motivacao;
 
-/**
- * Classe MenuItem da seção Motivação do padrão Command (GoF).
- * Atua como Invoker: ao ser clicado, delega a execução para o Command associado.
- */
 public class MenuItem {
 
-    private final String label;
-    private Command command;
+	private final String name;
+	private final Command command;
 
-    public MenuItem(String label, Command command) {
-        this.label = label;
-        this.command = command;
-    }
+	public MenuItem(String name, Command command) {
+		if (command == null)
+			throw new IllegalArgumentException("O comando não pode ser nulo.");
+		this.name = name;
+		this.command = command;
+	}
 
-    public String getLabel() {
-        return label;
-    }
+	public String getName() {
+		return this.name;
+	}
 
-    public void setCommand(Command command) {
-        this.command = command;
-    }
-
-    public void clicked() {
-        System.out.println("MenuItem '" + label + "' clicado.");
-        if (command != null) {
-            command.execute();
-        }
-    }
+	public void clicked() {
+		this.command.execute();
+	}
 }

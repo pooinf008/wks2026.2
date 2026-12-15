@@ -3,28 +3,24 @@ package br.edu.ifba.inf011.comportamental.command.motivacao;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Classe MacroCommand da seção Motivação do padrão Command (GoF).
- * Gerencia uma sequência de comandos e os executa em ordem.
- */
-public class MacroCommand extends Command {
+public class MacroCommand implements Command {
 
-    private final List<Command> cmds = new ArrayList<>();
+	private final List<Command> cmds = new ArrayList<>();
 
-    public void add(Command command) {
-        if (command != null) {
-            cmds.add(command);
-        }
-    }
+	public void add(Command command) {
+		if (command == null) {
+			throw new IllegalArgumentException("O comando não pode ser nulo.");
+		}
+		this.cmds.add(command);
+	}
 
-    public void remove(Command command) {
-        cmds.remove(command);
-    }
+	public void remove(Command command) {
+		this.cmds.remove(command);
+	}
 
-    @Override
-    public void execute() {
-        for (Command cmd : cmds) {
-            cmd.execute();
-        }
-    }
+	@Override
+	public void execute() {
+		for (Command c : this.cmds)
+			c.execute();
+	}
 }

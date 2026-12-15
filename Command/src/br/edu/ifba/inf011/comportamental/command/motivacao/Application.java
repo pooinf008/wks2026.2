@@ -4,22 +4,16 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Classe Application da seção Motivação do padrão Command (GoF).
- * Gerencia os documentos abertos na aplicação.
- */
 public class Application {
 
-    private final List<Document> documents = new ArrayList<>();
+	private final List<Document> documents = new ArrayList<>();
 
-    public void add(Document doc) {
-        if (doc != null) {
-            documents.add(doc);
-            System.out.println("Application: documento '" + doc.getName() + "' adicionado.");
-        }
-    }
+	public void add(Document document) {
+		this.documents.add(document);
+		System.out.println("Application adicionou o documento: " + document.getName());
+	}
 
-    public List<Document> getDocuments() {
-        return Collections.unmodifiableList(documents);
-    }
+	public List<Document> getDocuments() {
+		return Collections.unmodifiableList(this.documents);
+	}
 }

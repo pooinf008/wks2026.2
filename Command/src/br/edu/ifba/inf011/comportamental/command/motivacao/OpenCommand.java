@@ -1,35 +1,33 @@
 package br.edu.ifba.inf011.comportamental.command.motivacao;
 
-/**
- * Classe OpenCommand da seção Motivação do padrão Command (GoF).
- * Solicita o nome do documento ao usuário, cria o Document, adiciona-o à Application e o abre.
- */
-public class OpenCommand extends Command {
+public class OpenCommand implements Command {
 
-    private final Application application;
-    private String response;
+	private final Application application;
+	private final String response;
 
-    public OpenCommand(Application application) {
-        this.application = application;
-        this.response = "Documento.txt";
-    }
+	public OpenCommand(Application application) {
+		this(application, "documento.txt");
+	}
 
-    public OpenCommand(Application application, String response) {
-        this.application = application;
-        this.response = response;
-    }
+	public OpenCommand(Application application, String response) {
+		if (application == null)
+			throw new IllegalArgumentException("A aplicação não pode ser nula.");
+		this.application = application;
+		this.response = response;
+	}
 
-    protected String askUser() {
-        return response;
-    }
+	protected String askUser() {
+		System.out.println("OpenCommand.askUser(): " + this.response);
+		return this.response;
+	}
 
-    @Override
-    public void execute() {
-        String name = askUser();
-        if (name != null) {
-            Document document = new Document(name);
-            application.add(document);
-            document.open();
-        }
-    }
+	@Override
+	public void execute() {
+		String name = this.askUser();
+		if (name != null && !name.isBlank()) {
+			Document document = new Document(name);
+			this.application.add(document);
+			document.open();
+		}
+	}
 }
